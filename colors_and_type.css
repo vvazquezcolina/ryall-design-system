@@ -1,0 +1,331 @@
+/* ============================================================
+   Ryall Graber — Colors & Type
+   ============================================================
+   Editorial wellness palette. Warm cream grounds, gold accent,
+   black/charcoal for text. Serif display (Newsreader) paired
+   with crisp humanist sans (Libre Franklin). Feminine, minimal,
+   high-end — cues: Negroni, editorial magazine, luxury spa.
+   ============================================================ */
+
+/* --- Self-hosted display faces (copied from cell/) --- */
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('fonts/newsreaderdisplay-extralight.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('fonts/newsreaderdisplay-extralightitalic.woff') format('woff');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('fonts/newsreaderdisplay-light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('fonts/newsreaderdisplay-lightitalic.woff') format('woff');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('fonts/newsreaderdisplay-italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Libre Franklin + Newsreader fuller weights are Google-hosted;
+   /masterclass/ also ships Cormorant Garamond + Jost as a
+   sister pairing. Keep both imports available. */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&family=Newsreader:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Karla:wght@400;600&display=swap');
+
+:root {
+  /* ==========  CORE PALETTE  ==========
+     Minimal. Black & cream ground, one gold accent.
+     Do not introduce bluish-purple or bright colors. */
+
+  /* Cream / off-white grounds */
+  --cream-50:  #ffffff;
+  --cream-100: #fafafa;
+  --cream-200: #f3f3f1;   /* main cream band (marketing site)          */
+  --cream-300: #e8e8e5;   /* cream hairline / quiet divider            */
+  --cream-400: #d4d4d0;
+
+  /* Warm cream family — the masterclass / regenerative side */
+  --warm-cream:      #faf6f0;
+  --warm-white:      #fff9f2;
+  --warm-border:     #e8ddd0;
+
+  /* Gold — single accent, never used for body copy */
+  --gold-50:  #faf8f3;
+  --gold-100: #f0ebe0;
+  --gold-200: #e0d5c3;
+  --gold-300: #cdb99a;   /* light gold (dark-ground accents)           */
+  --gold-400: #b8a07a;   /* masterclass hero gold                       */
+  --gold:     #a38c6a;   /* brand gold — primary accent                 */
+  --gold-600: #8a7558;
+  --gold-700: #6e5c44;
+
+  /* Warm bronze — cellgenic / regenerative gold (richer, more bronze) */
+  --bronze:       #b89c6e;
+  --bronze-light: #d4b88a;
+  --bronze-deep:  #85735B;   /* peptide page theme-color               */
+
+  /* Neutrals — body text, dividers, quiet type */
+  --charcoal-50:  #f5f5f5;
+  --charcoal-100: #e5e5e5;
+  --charcoal-200: #a0a0a0;   /* quiet label / caption                   */
+  --charcoal-300: #494949;   /* body copy                                */
+  --charcoal-400: #2a2a2a;
+  --charcoal-500: #1a1714;   /* masterclass dark ground                 */
+  --charcoal-600: #000000;
+  --charcoal:     #000000;   /* headings, primary text                  */
+
+  /* Text colors (masterclass warm family) */
+  --text:       #3d3730;
+  --text-light: #7a6f65;
+
+  /* ==========  SEMANTIC COLORS  ========== */
+  --fg-primary:    var(--charcoal);        /* heading, strong text        */
+  --fg-body:       var(--charcoal-300);    /* paragraph copy              */
+  --fg-quiet:      var(--charcoal-200);    /* eyebrow, caption, label     */
+  --fg-on-dark:    var(--cream-200);       /* copy on charcoal grounds    */
+  --fg-accent:     var(--gold);            /* accent (rare, emphatic)     */
+
+  --bg-canvas:     #ffffff;                /* default ground              */
+  --bg-cream:      var(--cream-200);       /* alt ground, sections        */
+  --bg-warm:       var(--warm-cream);      /* warm ground (peptide side)  */
+  --bg-dark:       var(--charcoal-500);    /* inverted sections           */
+
+  --hairline:      rgba(0, 0, 0, 0.05);    /* quiet divider               */
+  --hairline-15:   rgba(0, 0, 0, 0.15);    /* button border / hairline    */
+  --hairline-20:   rgba(0, 0, 0, 0.20);
+  --hairline-gold: rgba(184, 156, 110, 0.35);
+
+  /* ==========  TYPOGRAPHY  ========== */
+  --font-display:  'Newsreader', 'Newsreader Display', 'Cormorant Garamond', Georgia, serif;
+  --font-display-alt: 'Cormorant Garamond', 'Newsreader', Georgia, serif;
+  --font-body:     'Libre Franklin', 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body-alt: 'Jost', 'Libre Franklin', sans-serif;
+  --font-utility:  'Karla', 'Libre Franklin', sans-serif;
+
+  /* Display weights — always light/extralight */
+  --wt-display-extralight: 200;
+  --wt-display-light:      300;
+  --wt-display-regular:    400;
+
+  /* Body weights */
+  --wt-body-light:   300;
+  --wt-body-regular: 400;
+  --wt-body-medium:  500;
+  --wt-body-semi:    600;
+
+  /* ==========  TYPE SCALE  ==========
+     Display uses fluid clamp() — inherited from masterclass hero.
+     Headings are LIGHT + generous letter-spacing 0.02em. */
+
+  /* Hero — only used once per page */
+  --fs-hero:        clamp(2.6rem, 6vw, 5.6rem);   /* 42–90px         */
+  --lh-hero:        1.05;
+  --tracking-hero:  0.02em;
+
+  /* Section headings */
+  --fs-display-lg:  clamp(2.4rem, 4.5vw, 3.6rem); /* 38–58px, h2 big */
+  --fs-display-md:  clamp(1.9rem, 3.2vw, 2.8rem); /* 30–45px, h2     */
+  --fs-display-sm:  clamp(1.4rem, 2vw, 1.75rem);  /* 22–28px, h3     */
+  --lh-display:     1.15;
+
+  /* Body */
+  --fs-body-lg:     1.125rem;   /* 18px lead paragraphs */
+  --fs-body:        1rem;       /* 16px base            */
+  --fs-body-sm:     0.875rem;   /* 14px                 */
+
+  /* Eyebrow / label — uppercase, wide tracking */
+  --fs-eyebrow:     0.6875rem;  /* 11px */
+  --tracking-eyebrow: 0.2em;
+  --tracking-eyebrow-wide: 0.35em;
+  --tracking-eyebrow-nav:  0.1em;
+
+  /* Line height */
+  --lh-tight: 1.2;
+  --lh-body:  1.8;   /* editorial wellness — generous                 */
+  --lh-blog:  1.9;
+
+  /* ==========  SPACING & GEOMETRY  ========== */
+  --space-section:     6rem;   /* 96px  */
+  --space-section-sm:  4rem;   /* 64px  */
+  --space-gutter:      1.5rem; /* 24px  */
+
+  /* Max content widths — the site hard-caps at 6xl */
+  --w-container:   72rem;   /* 1152px, max-w-6xl */
+  --w-narrow:      47.5rem; /* 760px, reading     */
+  --w-text:        40rem;   /* 640px, hero sub    */
+
+  /* Corners — BRAND IS PREDOMINANTLY SQUARE. The /Ryall 2026
+     design system explicitly sets --radius-sm/md/lg to 0.
+     Rounded is reserved for testimonial avatars and shop cards. */
+  --radius-none:  0;
+  --radius-sm:    0;         /* hard corners                         */
+  --radius-input: 2px;       /* inputs get a whisper of corner       */
+  --radius-card:  8px;       /* only shop / about credential cards   */
+  --radius-full:  9999px;    /* circular avatars                     */
+
+  /* Shadow — almost none; cards use a tall, soft drop */
+  --shadow-card: 0 18px 45px rgba(15, 14, 13, 0.06);
+  --shadow-none: none;
+
+  /* Motion */
+  --easing:          cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:        200ms;
+  --dur-med:         300ms;
+  --dur-slow:        500ms;   /* hover fills                          */
+  --dur-scroll-in:   700ms;   /* FadeInOnScroll entry                  */
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   Use these directly — they mirror the Next.js site's tokens.
+   ============================================================ */
+
+body,
+.p {
+  font-family: var(--font-body);
+  color: var(--fg-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--wt-body-regular);
+  line-height: var(--lh-body);
+  letter-spacing: 0.01em;
+  background: var(--bg-canvas);
+}
+
+/* Hero — the one-per-page display headline. Serif, extralight,
+   italics via <em> to emphasize the second clause. */
+.h-hero,
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: var(--wt-display-extralight);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--tracking-hero);
+  color: var(--fg-primary);
+}
+.h-hero em,
+h1 em {
+  font-weight: var(--wt-display-light);
+  font-style: italic;
+}
+
+.h1-display {  /* alias for h1 when outside <h1> */
+  font-family: var(--font-display);
+  font-size: var(--fs-display-lg);
+  font-weight: var(--wt-display-extralight);
+  line-height: var(--lh-display);
+  letter-spacing: 0.02em;
+  color: var(--fg-primary);
+}
+
+.h2,
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-md);
+  font-weight: var(--wt-display-extralight);
+  line-height: var(--lh-display);
+  letter-spacing: 0.02em;
+  color: var(--fg-primary);
+}
+.h2 em,
+h2 em {
+  font-weight: var(--wt-display-light);
+  font-style: italic;
+}
+
+.h3,
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-sm);
+  font-weight: var(--wt-display-light);
+  line-height: var(--lh-display);
+  letter-spacing: 0.02em;
+  color: var(--fg-primary);
+}
+
+h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--wt-display-light);
+  letter-spacing: 0.02em;
+  color: var(--fg-primary);
+}
+
+.lead,
+.p-lead {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--wt-body-light);
+  line-height: var(--lh-body);
+  color: var(--fg-body);
+}
+
+.p-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--wt-body-light);
+  line-height: var(--lh-body);
+  color: var(--fg-body);
+}
+
+.p-small {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--fg-body);
+}
+
+/* Eyebrow — ubiquitous. Every section title is preceded by one. */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--wt-body-regular);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-quiet);
+  display: block;
+}
+.eyebrow--gold    { color: var(--gold); letter-spacing: var(--tracking-eyebrow-wide); }
+.eyebrow--onDark  { color: var(--gold); letter-spacing: var(--tracking-eyebrow-wide); }
+
+/* Italic display link — "learn more", "get in touch" etc */
+.link-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--wt-display-light);
+  color: var(--fg-body);
+  transition: color var(--dur-med) var(--easing);
+}
+.link-italic:hover { color: var(--fg-primary); }
+
+/* Testimonial quotation — serif, italic, large */
+.quote {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--wt-display-light);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--charcoal-400);
+}
+
+/* Utilities */
+.serif { font-family: var(--font-display); }
+.sans  { font-family: var(--font-body); }
+.italic { font-style: italic; }
+.hairline { display:block; height:1px; width:4rem; background: var(--hairline-15); }
+.hairline--wide { width: 6rem; }
+.hairline--thin { background: var(--hairline); }

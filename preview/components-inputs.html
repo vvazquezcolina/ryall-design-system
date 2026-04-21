@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_preview.css">
+<style>
+.label { display:block; font-family:var(--font-body); font-size:11px; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; color:var(--charcoal-200); margin-bottom:8px; }
+.in-under { width:100%; background:transparent; padding:12px 0; border:0; border-bottom:1px solid rgba(0,0,0,0.15); color:var(--charcoal); font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 300ms; }
+.in-under:focus { border-color:var(--charcoal); }
+.in-box { width:100%; background:var(--warm-cream); border:1px solid var(--warm-border); padding:13px 16px; font-family:var(--font-body); font-size:14px; outline:none; color:var(--charcoal); transition:border-color 200ms; }
+.in-box:focus { border-color:var(--gold); }
+.row2 { display:grid; grid-template-columns: 1fr 1fr; gap:32px; }
+</style>
+</head><body>
+<div class="card">
+  <div class="row2">
+    <div>
+      <span class="label">Underline — main site</span>
+      <input class="in-under" type="email" placeholder="Your email" value="you@email.com">
+    </div>
+    <div>
+      <span class="label">Boxed — masterclass</span>
+      <input class="in-box" type="text" placeholder="Your first name">
+    </div>
+  </div>
+
+  <div class="row2" style="margin-top:22px;">
+    <div>
+      <span class="label">Underline (empty)</span>
+      <input class="in-under" type="text" placeholder="Your name">
+    </div>
+    <div>
+      <span class="label">Boxed (empty)</span>
+      <input class="in-box" type="email" placeholder="you@email.com">
+    </div>
+  </div>
+</div>
+</body></html>

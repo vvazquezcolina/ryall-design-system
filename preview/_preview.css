@@ -1,0 +1,48 @@
+/* Shared preview-card scaffold.
+   Cards target ~700px wide × variable height. Minimal chrome. */
+@import url('../colors_and_type.css');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 700px;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.card--cream { background: var(--cream-200); }
+.card--warm  { background: var(--warm-cream); }
+.card--dark  { background: var(--charcoal-500); color: var(--cream-200); }
+
+.row { display: flex; gap: 12px; align-items: center; }
+.grid { display: grid; gap: 12px; }
+
+/* Standard token label row */
+.tok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--charcoal-300);
+}
+.tok strong {
+  font-weight: 500;
+  color: var(--charcoal);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.tok code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--charcoal-200);
+  font-size: 10.5px;
+}

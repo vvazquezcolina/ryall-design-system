@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_preview.css">
+<style>
+.swatch { display:flex; align-items:stretch; gap:0; height:64px; }
+.sw { flex:1; display:flex; align-items:flex-end; padding:8px 10px; font-family: var(--font-body); font-size:10px; letter-spacing:0.06em; color:rgba(0,0,0,0.55); font-weight:500; text-transform:uppercase; }
+.sw.d { color:rgba(255,255,255,0.85); }
+.label { margin-top:12px; display:flex; justify-content:space-between; font-family:var(--font-body); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--charcoal-200); }
+.label strong { color:var(--charcoal); font-weight:500; letter-spacing:0.12em; }
+</style>
+</head><body>
+<div class="card">
+  <div class="swatch">
+    <div class="sw" style="background:#f5f5f5;">#f5f5f5</div>
+    <div class="sw" style="background:#e5e5e5;">#e5e5e5</div>
+    <div class="sw" style="background:#a0a0a0;">#a0a0a0</div>
+    <div class="sw d" style="background:#494949;">#494949</div>
+    <div class="sw d" style="background:#2a2a2a;">#2a2a2a</div>
+    <div class="sw d" style="background:#1a1714;">#1a1714</div>
+    <div class="sw d" style="background:#000000;">#000000</div>
+  </div>
+  <div class="label"><strong>Charcoal → Black</strong><span>50 · 100 · 200 · 300 · 400 · 500 · <span style="color:var(--charcoal)">black</span></span></div>
+
+  <div style="margin-top:24px; display:grid; grid-template-columns: 1fr 1fr; gap:10px 20px; font-family:var(--font-body); font-size:12px; line-height:1.6;">
+    <div><span style="display:inline-block;width:10px;height:10px;background:#000;vertical-align:middle;margin-right:8px;"></span><strong style="font-weight:500;">fg-primary</strong> <span style="color:var(--charcoal-200);">headings, strong text</span></div>
+    <div><span style="display:inline-block;width:10px;height:10px;background:#494949;vertical-align:middle;margin-right:8px;"></span><strong style="font-weight:500;">fg-body</strong> <span style="color:var(--charcoal-200);">paragraph copy</span></div>
+    <div><span style="display:inline-block;width:10px;height:10px;background:#a0a0a0;vertical-align:middle;margin-right:8px;"></span><strong style="font-weight:500;">fg-quiet</strong> <span style="color:var(--charcoal-200);">eyebrow, label</span></div>
+    <div><span style="display:inline-block;width:10px;height:10px;background:#a38c6a;vertical-align:middle;margin-right:8px;"></span><strong style="font-weight:500;">fg-accent</strong> <span style="color:var(--charcoal-200);">gold, single accent</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_preview.css">
+<style>
+.row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:8px; }
+.btn { font-family:var(--font-body); font-size:11px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase; padding:13px 28px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition: all 500ms cubic-bezier(0.4,0,0.2,1); border:none; background:none; color:inherit; }
+.btn-primary { border:1px solid rgba(0,0,0,0.15); color:var(--charcoal); background:transparent; }
+.btn-primary:hover { background:var(--charcoal); color:#fff; }
+.btn-secondary { border:1px solid rgba(0,0,0,0.10); color:var(--charcoal-300); background:transparent; }
+.btn-secondary:hover { border-color: rgba(0,0,0,0.3); color: var(--charcoal); }
+.btn-cta { background:var(--charcoal); color:#fff; letter-spacing:0.08em; font-size:13px; padding:16px 40px; }
+.btn-cta:hover { background:var(--charcoal-400); }
+.btn-gold { background:var(--gold-400); color:var(--charcoal-500); font-weight:600; letter-spacing:0.22em; padding:14px 30px; font-size:11px; }
+.btn-gold:hover { background:var(--gold-300); transform:translateY(-2px); }
+.btn-ghost { color:var(--charcoal-300); font-family:var(--font-display); font-style:italic; font-size:16px; letter-spacing:0.01em; text-transform:none; font-weight:300; padding:4px 0; }
+.btn-ghost:hover { color: var(--charcoal); }
+.tag { font-family:var(--font-body); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--charcoal-200); margin-top:22px; display:block; }
+</style>
+</head><body>
+<div class="card">
+  <span class="tag">Primary / hairline fill on hover (main site)</span>
+  <div class="row">
+    <button class="btn btn-primary">Book a Call</button>
+    <button class="btn btn-primary">Learn more →</button>
+    <button class="btn btn-secondary">Secondary</button>
+  </div>
+
+  <span class="tag">CTA — solid charcoal</span>
+  <div class="row">
+    <button class="btn btn-cta">Get Free Guide</button>
+    <button class="btn btn-cta">Reserve Your Spot</button>
+  </div>
+
+  <span class="tag">Gold CTA — masterclass / peptide</span>
+  <div class="row" style="align-items:center;">
+    <button class="btn btn-gold">SAVE MY SPOT — IT'S FREE</button>
+    <button class="btn btn-ghost">get in touch</button>
+  </div>
+</div>
+</body></html>

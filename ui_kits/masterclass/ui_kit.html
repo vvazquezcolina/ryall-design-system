@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peptide Masterclass — UI Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--warm-cream); color: var(--text); font-family: var(--font-body-alt); }
+
+  /* Kit chrome */
+  .kit-head { padding: 48px 56px 32px; border-bottom: 1px solid var(--warm-border); background: var(--warm-white); }
+  .kit-head h1 { font-family: var(--font-display-alt); font-weight: 300; font-size: 40px; letter-spacing: 0.02em; margin: 10px 0 8px; line-height: 1.1; color: var(--charcoal-500); }
+  .kit-head h1 em { font-weight: 400; font-style: italic; color: var(--bronze); }
+  .kit-head .eye { font-family: var(--font-body-alt); font-size: 11px; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--bronze); }
+  .kit-head p { font-family: var(--font-body-alt); font-size: 14px; font-weight: 300; line-height: 1.8; color: var(--text-light); max-width: 640px; margin: 12px 0 0; }
+
+  .group { padding: 72px 56px; border-bottom: 1px solid var(--warm-border); }
+  .group-title { display: flex; align-items: baseline; gap: 18px; margin-bottom: 36px; }
+  .group-title .num { font-family: var(--font-display-alt); font-weight: 300; font-style: italic; font-size: 20px; color: var(--bronze); }
+  .group-title .name { font-family: var(--font-body-alt); font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--charcoal-500); }
+  .group-title .rule { flex: 1; height: 1px; background: var(--warm-border); }
+
+  .band-dark { background: var(--charcoal-500); color: var(--cream-200); }
+
+  /* ===== 01 Hero ===== */
+  .hero {
+    position: relative; overflow: hidden; padding: 80px 56px;
+    background: linear-gradient(rgba(26,23,20,0.72), rgba(26,23,20,0.72)),
+      url('../../assets/masterclass-hero.png') center/cover;
+    color: var(--cream-200); text-align: center;
+  }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(184,156,110,0.20) 0%, transparent 70%); pointer-events: none; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .eye { font-family: var(--font-body-alt); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 26px; display: block; }
+  .hero h2 { font-family: var(--font-display-alt); font-weight: 300; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: 0.02em; margin: 0 0 22px; color: var(--cream-200); }
+  .hero h2 em { font-weight: 400; font-style: italic; color: var(--gold-300); }
+  .hero .sub { font-family: var(--font-body-alt); font-size: 17px; font-weight: 300; line-height: 1.8; max-width: 680px; margin: 0 auto 36px; color: rgba(250,246,240,0.88); }
+
+  /* Date bar — three stats in a gold hairline box */
+  .datebar { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(184,156,110,0.35); max-width: 640px; margin: 0 auto 36px; }
+  .datebar > div { padding: 22px 16px; text-align: center; }
+  .datebar > div + div { border-left: 1px solid rgba(184,156,110,0.22); }
+  .datebar .lbl { font-family: var(--font-body-alt); font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 8px; }
+  .datebar .val { font-family: var(--font-display-alt); font-weight: 300; font-size: 22px; letter-spacing: 0.02em; color: var(--cream-200); }
+
+  .btn-gold { display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-body-alt); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    background: var(--gold-400); color: var(--charcoal-500);
+    padding: 16px 36px; border: none; cursor: pointer;
+    transition: all 500ms var(--easing); text-decoration: none;
+  }
+  .btn-gold:hover { background: var(--gold-300); transform: translateY(-2px); }
+
+  /* ===== 02 "This is for you if" checklist ===== */
+  .for-you { max-width: 720px; margin: 0 auto; }
+  .for-you h2 { font-family: var(--font-display-alt); font-weight: 300; font-size: 36px; line-height: 1.2; text-align: center; color: var(--charcoal-500); margin: 0 0 12px; letter-spacing: 0.02em; }
+  .for-you h2 em { font-weight: 400; font-style: italic; color: var(--bronze); }
+  .for-you .rule { width: 48px; height: 1px; background: var(--warm-border); margin: 0 auto 40px; }
+  .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .check-list li { display: flex; gap: 16px; font-family: var(--font-body-alt); font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--text); }
+  .check-list .check { color: var(--gold); font-size: 16px; line-height: 1.7; flex-shrink: 0; }
+
+  /* ===== 03 Speaker ===== */
+  .speaker { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--charcoal-500); color: var(--cream-200); padding: 80px 56px; }
+  .speaker img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .speaker .copy .eye { font-family: var(--font-body-alt); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 18px; display: block; }
+  .speaker h3 { font-family: var(--font-display-alt); font-weight: 300; font-size: 38px; letter-spacing: 0.02em; line-height: 1.1; margin: 0 0 22px; color: var(--cream-200); }
+  .speaker h3 em { font-weight: 400; font-style: italic; color: var(--gold-300); }
+  .speaker p { font-family: var(--font-body-alt); font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(250,246,240,0.78); margin: 0 0 14px; }
+
+  /* ===== 04 Learn (2×2 warm cards) ===== */
+  .learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .learn {
+    background: #fff; border: 1px solid var(--warm-border);
+    padding: 40px 36px; position: relative;
+  }
+  .learn .n { font-family: var(--font-display-alt); font-weight: 300; font-size: 48px; line-height: 1; color: var(--warm-border); letter-spacing: 0.02em; margin-bottom: 18px; display: block; }
+  .learn h4 { font-family: var(--font-display-alt); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; margin: 0 0 10px; color: var(--charcoal-500); }
+  .learn p { font-family: var(--font-body-alt); font-size: 14px; font-weight: 300; line-height: 1.75; color: var(--text-light); margin: 0; }
+
+  /* ===== 05 FAQ ===== */
+  .faq { max-width: 720px; margin: 0 auto; }
+  .faq details {
+    border-bottom: 1px solid var(--warm-border);
+    padding: 20px 0;
+  }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-display-alt); font-weight: 400; font-size: 19px; color: var(--charcoal-500);
+    cursor: pointer; list-style: none; letter-spacing: 0.01em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-family: var(--font-display-alt); font-weight: 300; font-size: 24px; color: var(--bronze); transition: transform 300ms; }
+  .faq details[open] summary::after { content: '×'; }
+  .faq p { font-family: var(--font-body-alt); font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--text-light); margin: 12px 0 0; }
+
+  /* ===== 06 Sign-up form ===== */
+  .signup { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid var(--warm-border); padding: 40px 36px; text-align: center; }
+  .signup h3 { font-family: var(--font-display-alt); font-weight: 300; font-size: 26px; margin: 0 0 10px; letter-spacing: 0.02em; color: var(--charcoal-500); }
+  .signup h3 em { font-weight: 400; font-style: italic; color: var(--bronze); }
+  .signup p { font-family: var(--font-body-alt); font-size: 13px; font-weight: 300; color: var(--text-light); margin: 0 0 24px; line-height: 1.7; }
+  .signup label { display: block; text-align: left; font-family: var(--font-body-alt); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); margin: 14px 0 6px; }
+  .signup input { width: 100%; background: var(--warm-cream); border: 1px solid var(--warm-border); padding: 13px 16px; font-family: var(--font-body-alt); font-size: 14px; outline: none; color: var(--charcoal-500); transition: border 200ms; }
+  .signup input:focus { border-color: var(--gold); }
+  .signup .btn-gold { margin-top: 22px; width: 100%; }
+  .signup .disclaimer { font-size: 11px; color: var(--text-light); margin-top: 14px; letter-spacing: 0.05em; }
+
+  .eyebrow-local { font-family: var(--font-body-alt); font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--bronze); }
+  .section-title { font-family: var(--font-display-alt); font-weight: 300; font-size: 38px; letter-spacing: 0.02em; line-height: 1.15; margin: 14px 0 12px; color: var(--charcoal-500); }
+  .section-title em { font-weight: 400; font-style: italic; color: var(--bronze); }
+</style>
+</head>
+<body>
+
+<div class="kit-head">
+  <span class="eye">Peptide Masterclass &middot; UI Kit</span>
+  <h1>Warm cream, bronze gold, <em>Cormorant &amp; Jost.</em></h1>
+  <p>The sister aesthetic. Same skeleton as the main site, softer grounds, richer bronze, ornate serif. Use this for masterclass, peptide, and regenerative-medicine pages.</p>
+</div>
+
+<!-- 01 HERO + DATE BAR -->
+<div class="group" style="padding:0;">
+  <div class="group-title" style="padding: 56px 56px 0;">
+    <span class="num">01</span><span class="name">Hero · scrim · gold date bar</span><span class="rule"></span>
+  </div>
+  <div class="hero" style="margin-top: 24px;">
+    <span class="eye">A FREE LIVE MASTERCLASS · WITH RYALL GRABER</span>
+    <h2>Peptides for <em>Women's Health</em><br>Optimization</h2>
+    <p class="sub">What your doctor isn't telling you about hormones, recovery, and the precision tools rewriting women's medicine.</p>
+    <div class="datebar">
+      <div><div class="lbl">Date</div><div class="val">Sat, Nov 8</div></div>
+      <div><div class="lbl">Time</div><div class="val">11:00 AM EST</div></div>
+      <div><div class="lbl">Format</div><div class="val">Live on Zoom</div></div>
+    </div>
+    <a class="btn-gold">Save My Spot — It's Free</a>
+  </div>
+</div>
+
+<!-- 02 "FOR YOU IF" -->
+<div class="group">
+  <div class="group-title"><span class="num">02</span><span class="name">Checklist · "This is for you if"</span><span class="rule"></span></div>
+  <div class="for-you">
+    <h2>This is for you <em>if…</em></h2>
+    <div class="rule"></div>
+    <ul class="check-list">
+      <li><span class="check">✓</span><span>You're doing everything "right" — clean diet, strength training, sleep — and still feel flat, foggy, or plateaued.</span></li>
+      <li><span class="check">✓</span><span>Your labs come back "normal" but your energy, recovery, and libido tell a different story.</span></li>
+      <li><span class="check">✓</span><span>You're curious about peptides, stem cells, and regenerative tools — but everything online sounds either like bro-science or pharma-speak.</span></li>
+      <li><span class="check">✓</span><span>You want science-backed answers delivered by someone who works with women's bodies, every day, in a clinical setting.</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 03 SPEAKER -->
+<div class="speaker">
+  <img src="../../assets/speaker-ryall.png" alt="Ryall Graber">
+  <div class="copy">
+    <span class="eye">Your host</span>
+    <h3>Ryall Graber<br><em>9x IFBB Champion.</em></h3>
+    <p>Performance nutritionist and hormone-health coach. ISSCA-certified peptide practitioner. Partner at Cellgenic Laboratory, Cancún — a cGMP-certified regenerative-medicine clinic.</p>
+    <p>Twenty years of working with women's bodies — elite athletes, mothers, founders, menopausal women. I'll walk you through what I actually use in clinic.</p>
+  </div>
+</div>
+
+<!-- 04 LEARN 2x2 -->
+<div class="group">
+  <div class="group-title"><span class="num">04</span><span class="name">"What you'll learn" · 2×2 numbered</span><span class="rule"></span></div>
+  <div style="max-width: 640px; margin: 0 auto 48px; text-align: center;">
+    <span class="eyebrow-local">WHAT YOU'LL TAKE AWAY</span>
+    <h2 class="section-title">Four pillars, <em>one hour.</em></h2>
+  </div>
+  <div class="learn-grid">
+    <div class="learn">
+      <span class="n">01</span>
+      <h4>The Hormonal Connection</h4>
+      <p>Why peptide signaling declines with age — and why it hits women differently than the bro-science literature admits.</p>
+    </div>
+    <div class="learn">
+      <span class="n">02</span>
+      <h4>The Protocol Landscape</h4>
+      <p>A plain-English tour of BPC-157, CJC/Ipamorelin, Epithalon, and the regenerative tools we use in clinic.</p>
+    </div>
+    <div class="learn">
+      <span class="n">03</span>
+      <h4>Labs That Actually Matter</h4>
+      <p>The four panels I run on every client before prescribing a single thing — and how to read them.</p>
+    </div>
+    <div class="learn">
+      <span class="n">04</span>
+      <h4>Where to Go From Here</h4>
+      <p>How to find a practitioner who won't waste your time, your money, or your hormones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 05 FAQ -->
+<div class="group" style="background: var(--warm-white);">
+  <div class="group-title"><span class="num">05</span><span class="name">FAQ · +/× accordion</span><span class="rule"></span></div>
+  <div class="faq">
+    <details open>
+      <summary>Is this really free?</summary>
+      <p>Yes. Completely free. No credit card, no upsell halfway through, no hidden tier. The masterclass exists because there's almost no honest information about peptides for women online — and I want to fix that.</p>
+    </details>
+    <details>
+      <summary>Will there be a replay?</summary>
+      <p>A 72-hour replay is available to everyone who registers and attends live. After that it comes down.</p>
+    </details>
+    <details>
+      <summary>I'm not a patient of yours. Should I still come?</summary>
+      <p>Especially if you're not. This is the class I wish someone had given me at 35.</p>
+    </details>
+  </div>
+</div>
+
+<!-- 06 SIGNUP FORM -->
+<div class="group">
+  <div class="group-title"><span class="num">06</span><span class="name">Sign-up form · warm panel</span><span class="rule"></span></div>
+  <div class="signup">
+    <h3>Reserve your <em>seat</em></h3>
+    <p>Saturday, November 8th &middot; 11:00 AM EST &middot; Live on Zoom</p>
+    <label for="fn">First name</label>
+    <input id="fn" type="text" placeholder="Your first name">
+    <label for="em">Email</label>
+    <input id="em" type="email" placeholder="you@email.com">
+    <button class="btn-gold">SAVE MY SPOT — IT'S FREE</button>
+    <p class="disclaimer">We'll never share your email. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_preview.css">
+<style>
+.card-chip { background:#fff; box-shadow:0 18px 45px rgba(15,14,13,0.06); padding:24px 28px; border-radius:8px; font-family:var(--font-body); font-size:12px; color:var(--charcoal); }
+.flat { background:var(--cream-200); padding:24px 28px; font-family:var(--font-body); font-size:12px; color:var(--charcoal); }
+.warm { background:#fff; border:1px solid var(--warm-border); padding:24px 28px; font-family:var(--font-body); font-size:12px; color:var(--charcoal); }
+.grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px; }
+.tag { margin-top:10px; display:block; font-family:var(--font-body); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--charcoal-200); }
+.tag strong { color: var(--charcoal); font-weight:500; letter-spacing:0.1em; }
+</style>
+</head><body>
+<div class="card">
+  <div class="grid">
+    <div>
+      <div class="flat">Flat cream band</div>
+      <span class="tag"><strong>Flat</strong> · default</span>
+    </div>
+    <div>
+      <div class="warm">Warm hairline</div>
+      <span class="tag"><strong>Hairline</strong> · masterclass</span>
+    </div>
+    <div>
+      <div class="card-chip">Soft drop shadow</div>
+      <span class="tag"><strong>Shadow card</strong> · rare</span>
+    </div>
+  </div>
+  <div style="margin-top:18px; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--charcoal-200);">
+    shadow-card: 0 18px 45px rgba(15, 14, 13, 0.06)
+  </div>
+</div>
+</body></html>

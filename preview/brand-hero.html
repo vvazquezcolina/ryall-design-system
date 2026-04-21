@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_preview.css">
+<style>
+.hero { position:relative; height:240px; background:
+  linear-gradient(rgba(26,23,20,0.62), rgba(26,23,20,0.62)),
+  url(../assets/masterclass-hero.png);
+  background-size:cover; background-position:center; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+}
+.hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 60%, rgba(184,156,110,0.18) 0%, transparent 65%); }
+.hero > * { position:relative; z-index:1; }
+.eye { font-family:var(--font-body); font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold-400); margin-bottom:12px; }
+.h { font-family:var(--font-display); font-weight:200; color:var(--cream-200); font-size:30px; line-height:1.15; letter-spacing:0.02em; }
+.h em { font-weight:300; color:var(--gold-300); font-style:italic; }
+.label { margin-top:10px; display:flex; justify-content:space-between; font-family:var(--font-body); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--charcoal-200); }
+.label strong { color:var(--charcoal); font-weight:500; letter-spacing:0.12em; }
+</style>
+</head><body>
+<div class="card" style="padding:0;">
+  <div class="hero">
+    <div class="eye">9X IFBB · Performance Nutritionist · Hormone-Health Coach</div>
+    <div class="h">Transform Your Body.<br><em>Elevate Your Life.</em></div>
+  </div>
+  <div style="padding:14px 22px 20px;">
+    <div class="label"><strong>Hero — scrim + radial gold pool</strong><span>rgba(26,23,20,0.62)</span></div>
+  </div>
+</div>
+</body></html>
